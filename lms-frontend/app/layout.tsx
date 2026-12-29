@@ -53,7 +53,7 @@ const Custom:React.FC<{children: React.ReactNode}> = ({children}) => {
   const [mounted, setMounted] = React.useState(false)
   const [open, setOpen] = React.useState(false)
   const [route, setRoute] = React.useState("Login")
-  const pathname = usePathname()
+  const pathname = usePathname() ?? "/"
   const activeItem = navItemsData.findIndex((item) => item.url === pathname)
   const showPublicHeader = !pathname.startsWith("/admin") && pathname !== "/profile"
 
