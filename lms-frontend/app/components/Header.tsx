@@ -53,15 +53,13 @@ const Header: FC<Props> = ({ activeItem, setOpen, open, route, setRoute }) => {
 
   }, [data, user])
 
-  if (typeof window !== "undefined") {
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 80) {
-        setActive(true);
-      } else {
-        setActive(false);
-      }
-    });
-  }
+  useEffect(() => {
+    const handleScroll = () => setActive(window.scrollY > 80);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handelClose = (e: any) => {
     if (e.target.id === "screen") {

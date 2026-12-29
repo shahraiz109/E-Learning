@@ -10,6 +10,9 @@ import {SessionProvider} from "next-auth/react"
 import React from "react";
 import Loader from "./components/Loader/Loader"
 import { useLoadUserQuery } from "../redux/features/api/apiSlice";
+import { usePathname } from "next/navigation";
+import Header from "./components/Header";
+import { navItemsData } from "./utills/NavItems";
 
   const poppins = Poppins({
     subsets:["latin"],
@@ -30,7 +33,7 @@ import { useLoadUserQuery } from "../redux/features/api/apiSlice";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.variable} ${josefin.variable} !bg-white bg-no-repeat dark:bg-gradient-to-b dark:from-gray-900 dark:to-black duration-300`}>
         <Providers>
           <SessionProvider>
@@ -47,11 +50,34 @@ export default function RootLayout({ children }) {
 
 
 const Custom:React.FC<{children: React.ReactNode}> = ({children}) => {
-  const {isLoading}= useLoadUserQuery({})
+  const [mounted, setMounted] = React.useState(false)
+  const [open, setOpen] = React.useState(false)
+  const [route, setRoute] = React.useState("Login")
+  const pathname = usePathname()
+  const activeItem = navItemsData.findIndex((item) => item.url === pathname)
+  const showPublicHeader = !pathname.startsWith("/admin") && pathname !== "/profile"
+
+  useLoadUserQuery({})
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
   return(
     <>
     {
-      isLoading ? <Loader/> : <>{children}</>
+      !mounted ? <Loader/> : <>
+        {showPublicHeader && (
+          <Header
+            open={open}
+            setOpen={setOpen}
+            activeItem={activeItem}
+            route={route}
+            setRoute={setRoute}
+          />
+        )}
+        {children}
+      </>
     }
     </>
   )

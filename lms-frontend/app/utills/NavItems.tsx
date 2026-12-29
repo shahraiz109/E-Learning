@@ -60,9 +60,9 @@ const NavItems: React.FC<Props> = ({ activeItem, isMobile }) => {
         </div>
               {
                 navItemsData && navItemsData.map((i, index) => (
-                  <>
+                  <React.Fragment key={i.url}>
                     <Link
-                      href="/" passHref
+                      href={i.url} passHref
                     >
                       <span
                         className={`${activeItem === index
@@ -73,7 +73,7 @@ const NavItems: React.FC<Props> = ({ activeItem, isMobile }) => {
                         {i.name}
                       </span>
                     </Link>
-                  </>
+                  </React.Fragment>
                 ))
               }
             </div>

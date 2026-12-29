@@ -13,7 +13,7 @@ export const authOptions = {
             clientSecret: process.env.GITHUB_CLIENT_SECRET || '',
         })
     ],
-    secret: process.env.SECRET,
+    secret: process.env.NEXTAUTH_SECRET || process.env.SECRET,
 }
 
 export default NextAuth(authOptions);

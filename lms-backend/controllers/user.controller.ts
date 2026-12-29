@@ -211,7 +211,11 @@ export const authorizedRole = (...roles: string[]) => {
 export const updateAccessToken = CatchAsyncError(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const refresh_token = req.cookies.refresh_token as string;
+      const refresh_token = req.cookies?.refresh_token as string | undefined;
+      if (!refresh_token) {
+        return next(new ErrorHandler("please login to access this resource", 401));
+      }
+
       const decoded = jwt.verify(
         refresh_token,
         process.env.REFRESH_TOKEN as string

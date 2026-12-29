@@ -24,7 +24,6 @@ const Login: FC<Props> = ({setRoute}) => {
 
     const [show, setShow] = useState(false);
     const [register,{ data, error, isSuccess}] = useRegisterMutation();
-    console.log("🚀 ~ data: fir sign up", data)
 
     useEffect(() => {
        if(isSuccess){
@@ -33,13 +32,13 @@ const Login: FC<Props> = ({setRoute}) => {
         setRoute("Verification");
        }
        if(error){
-        console.log("🚀 ~ useEffect ~ error: uring singuo line 36", error)
-        const errorHasData = "data" in error
-        if(errorHasData){
-            const errorData = error as any;
-            toast.error(errorData.data.message)
-            
-        }
+        const message = "data" in error &&
+            typeof error.data === "object" &&
+            error.data !== null &&
+            "message" in error.data
+                ? String(error.data.message)
+                : "Registration failed. Please try again.";
+        toast.error(message)
        }
     }, [isSuccess,error, data?.message, setRoute])
 
@@ -68,7 +67,7 @@ const Login: FC<Props> = ({setRoute}) => {
                     Enter your name
                 </label>
                 <input type="text"
-                    name=''
+                    name='name'
                     value={values.name}
                     onChange={handleChange}
                     id="name"
@@ -83,7 +82,7 @@ const Login: FC<Props> = ({setRoute}) => {
                     Enter your Email
                 </label>
                 <input type="email"
-                    name=''
+                    name='email'
                     value={values.email}
                     onChange={handleChange}
                     id="email"

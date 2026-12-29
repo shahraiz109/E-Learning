@@ -36,7 +36,9 @@ export const apiSlice = createApi({
                     })
                   );
                 } catch (error: any) {
-                  console.log(error);
+                  if (error?.error?.status !== 401) {
+                    console.error(error);
+                  }
                 }
               },
         }),
